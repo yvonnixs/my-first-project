@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigonometria - Premium Triangle Area Calculator</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="An interactive, premium triangle area calculator. Calculate area using base & height, three sides (Heron's), SAS, ASA, coordinates, and visualize the triangle dynamically in real-time.">
+    <meta name="keywords" content="triangle area calculator, heron's formula, side angle side calculator, coordinates triangle area, geometry solver, interactive triangle, trigonometry">
+    <meta name="author" content="Trigonometria Team">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX CSS for beautiful math formatting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background glow elements -->
+    <div class="glow-bg">
+        <div class="glow-circle glow-circle-1"></div>
+        <div class="glow-circle glow-circle-2"></div>
+        <div class="glow-circle glow-circle-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 3L30 27H2L16 3Z" stroke="url(#logo-grad)" stroke-width="3" stroke-linejoin="round" fill="rgba(124, 58, 237, 0.1)"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="2" y1="15" x2="30" y2="15" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#a78bfa" />
+                            <stop offset="1" stop-color="#ec4899" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Trigonometria</h1>
+            </div>
+            <p class="subtitle">The ultimate interactive geometric solver & visualizer for triangles</p>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="app-grid">
+            <!-- Left Panel: Configurations & Inputs -->
+            <section class="panel-left">
+                <div class="card glass">
+                    <h2 class="card-title">Choose Calculation Method</h2>
+                    
+                    <!-- Tabs -->
+                    <div class="tabs-list" role="tablist">
+                        <button class="tab-trigger active" role="tab" aria-selected="true" data-tab="base-height" id="tab-bh">
+                            <span class="tab-icon">📐</span>
+                            <span class="tab-text">Base & Height</span>
+                        </button>
+                        <button class="tab-trigger" role="tab" aria-selected="false" data-tab="three-sides" id="tab-sss">
+                            <span class="tab-icon">🔺</span>
+                            <span class="tab-text">Three Sides (SSS)</span>
+                        </button>
+                        <button class="tab-trigger" role="tab" aria-selected="false" data-tab="side-angle-side" id="tab-sas">
+                            <span class="tab-icon">🔄</span>
+                            <span class="tab-text">Side-Angle-Side (SAS)</span>
+                        </button>
+                        <button class="tab-trigger" role="tab" aria-selected="false" data-tab="angle-side-angle" id="tab-asa">
+                            <span class="tab-icon">⏱️</span>
+                            <span class="tab-text">ASA / AAS</span>
+                        </button>
+                        <button class="tab-trigger" role="tab" aria-selected="false" data-tab="coordinates" id="tab-coord">
+                            <span class="tab-icon">📍</span>
+                            <span class="tab-text">Vertices (x, y)</span>
+                        </button>
+                    </div>
+
+                    <!-- Input Forms -->
+                    <div class="inputs-container">
+                        <!-- Method: Base & Height -->
+                        <div class="tab-content active" id="content-base-height" role="tabpanel">
+                            <div class="input-group">
+                                <label for="bh-base">Base length (<span class="unit">b</span>)</label>
+                                <input type="number" id="bh-base" min="0.001" step="any" placeholder="e.g. 10" value="10">
+                            </div>
+                            <div class="input-group">
+                                <label for="bh-height">Height (<span class="unit">h</span>)</label>
+                                <input type="number" id="bh-height" min="0.001" step="any" placeholder="e.g. 8" value="8">
+                            </div>
+                        </div>
+
+                        <!-- Method: Three Sides -->
+                        <div class="tab-content" id="content-three-sides" role="tabpanel">
+                            <div class="input-grid">
+                                <div class="input-group">
+                                    <label for="sss-a">Side <span class="unit">a</span></label>
+                                    <input type="number" id="sss-a" min="0.001" step="any" placeholder="e.g. 7" value="7">
+                                </div>
+                                <div class="input-group">
+                                    <label for="sss-b">Side <span class="unit">b</span></label>
+                                    <input type="number" id="sss-b" min="0.001" step="any" placeholder="e.g. 8" value="8">
+                                </div>
+                                <div class="input-group">
+                                    <label for="sss-c">Side <span class="unit">c</span></label>
+                                    <input type="number" id="sss-c" min="0.001" step="any" placeholder="e.g. 9" value="9">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Method: SAS -->
+                        <div class="tab-content" id="content-side-angle-side" role="tabpanel">
+                            <div class="angle-mode-selector">
+                                <span>Angle Unit:</span>
+                                <label class="radio-label">
+                                    <input type="radio" name="sas-angle-unit" value="deg" checked>
+                                    <span>Degrees (°)</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="sas-angle-unit" value="rad">
+                                    <span>Radians (rad)</span>
+                                </label>
+                            </div>
+                            <div class="input-grid">
+                                <div class="input-group">
+                                    <label for="sas-a">Side <span class="unit">a</span></label>
+                                    <input type="number" id="sas-a" min="0.001" step="any" placeholder="e.g. 10" value="10">
+                                </div>
+                                <div class="input-group">
+                                    <label for="sas-angle">Angle <span class="unit">C</span></label>
+                                    <input type="number" id="sas-angle" min="0.001" max="179.999" step="any" placeholder="e.g. 45" value="45">
+                                </div>
+                                <div class="input-group">
+                                    <label for="sas-b">Side <span class="unit">b</span></label>
+                                    <input type="number" id="sas-b" min="0.001" step="any" placeholder="e.g. 12" value="12">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Method: ASA / AAS -->
+                        <div class="tab-content" id="content-angle-side-angle" role="tabpanel">
+                            <div class="angle-mode-selector">
+                                <span>Angle Unit:</span>
+                                <label class="radio-label">
+                                    <input type="radio" name="asa-angle-unit" value="deg" checked>
+                                    <span>Degrees (°)</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="asa-angle-unit" value="rad">
+                                    <span>Radians (rad)</span>
+                                </label>
+                            </div>
+                            <div class="input-layout-select input-group">
+                                <label for="asa-type">Known Parameters</label>
+                                <select id="asa-type">
+                                    <option value="asa" selected>Angle - Side - Angle (ASA)</option>
+                                    <option value="aas">Angle - Angle - Side (AAS)</option>
+                                </select>
+                            </div>
+                            <div id="asa-inputs" class="input-grid">
+                                <div class="input-group">
+                                    <label for="asa-angleA">Angle <span class="unit">A</span></label>
+                                    <input type="number" id="asa-angleA" min="0.001" max="179.999" step="any" placeholder="e.g. 60" value="60">
+                                </div>
+                                <div class="input-group">
+                                    <label for="asa-sideC">Side <span class="unit">c</span> (between A & B)</label>
+                                    <input type="number" id="asa-sideC" min="0.001" step="any" placeholder="e.g. 8" value="8">
+                                </div>
+                                <div class="input-group">
+                                    <label for="asa-angleB">Angle <span class="unit">B</span></label>
+                                    <input type="number" id="asa-angleB" min="0.001" max="179.999" step="any" placeholder="e.g. 45" value="45">
+                                </div>
+                            </div>
+                            <div id="aas-inputs" class="input-grid hidden">
+                                <div class="input-group">
+                                    <label for="aas-angleA">Angle <span class="unit">A</span></label>
+                                    <input type="number" id="aas-angleA" min="0.001" max="179.999" step="any" placeholder="e.g. 60" value="60">
+                                </div>
+                                <div class="input-group">
+                                    <label for="aas-angleB">Angle <span class="unit">B</span></label>
+                                    <input type="number" id="aas-angleB" min="0.001" max="179.999" step="any" placeholder="e.g. 45" value="45">
+                                </div>
+                                <div class="input-group">
+                                    <label for="aas-sideA">Side <span class="unit">a</span> (opposite A)</label>
+                                    <input type="number" id="aas-sideA" min="0.001" step="any" placeholder="e.g. 8" value="8">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Method: Coordinates -->
+                        <div class="tab-content" id="content-coordinates" role="tabpanel">
+                            <div class="coordinates-grid">
+                                <div class="coord-row">
+                                    <span class="coord-label">Vertex A:</span>
+                                    <div class="input-group">
+                                        <input type="number" id="coord-x1" step="any" placeholder="x1" value="0">
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="number" id="coord-y1" step="any" placeholder="y1" value="0">
+                                    </div>
+                                </div>
+                                <div class="coord-row">
+                                    <span class="coord-label">Vertex B:</span>
+                                    <div class="input-group">
+                                        <input type="number" id="coord-x2" step="any" placeholder="x2" value="10">
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="number" id="coord-y2" step="any" placeholder="y2" value="0">
+                                    </div>
+                                </div>
+                                <div class="coord-row">
+                                    <span class="coord-label">Vertex C:</span>
+                                    <div class="input-group">
+                                        <input type="number" id="coord-x3" step="any" placeholder="x3" value="4">
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="number" id="coord-y3" step="any" placeholder="y3" value="6">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Validation Message Container -->
+                    <div id="error-message" class="error-box hidden">
+                        <svg class="error-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span id="error-text">Please check your inputs.</span>
+                    </div>
+
+                    <!-- Call to Action -->
+                    <button id="btn-calculate" class="btn btn-primary">
+                        <span>Calculate Area</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Panel: Visualizer & Results -->
+            <section class="panel-right">
+                <!-- Visualizer Card -->
+                <div class="card glass visualizer-card">
+                    <h2 class="card-title">Dynamic Visualization</h2>
+                    <div class="canvas-container">
+                        <!-- Dynamic SVG for drawing the triangle -->
+                        <svg id="triangle-svg" viewBox="0 0 400 300" width="100%" height="100%">
+                            <!-- Grid pattern -->
+                            <defs>
+                                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1"/>
+                                </pattern>
+                                <linearGradient id="tri-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="rgba(139, 92, 246, 0.3)" />
+                                    <stop offset="100%" stop-color="rgba(236, 72, 153, 0.15)" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#grid)" />
+                            
+                            <!-- The dynamic triangle path -->
+                            <polygon id="svg-polygon" points="100,250 300,250 200,80" fill="url(#tri-grad)" stroke="#a78bfa" stroke-width="3" stroke-linejoin="round"/>
+                            
+                            <!-- Vertices labels -->
+                            <text id="label-A" x="90" y="265" fill="#f3f4f6" font-weight="600" font-size="14">A</text>
+                            <text id="label-B" x="310" y="265" fill="#f3f4f6" font-weight="600" font-size="14">B</text>
+                            <text id="label-C" x="200" y="60" fill="#f3f4f6" font-weight="600" font-size="14">C</text>
+                            
+                            <!-- Side length labels -->
+                            <text id="side-c" x="200" y="275" fill="#9ca3af" font-size="12" text-anchor="middle">c = 10</text>
+                            <text id="side-a" x="265" y="160" fill="#9ca3af" font-size="12" text-anchor="middle">a = 8.5</text>
+                            <text id="side-b" x="135" y="160" fill="#9ca3af" font-size="12" text-anchor="middle">b = 8.5</text>
+
+                            <!-- Angle displays -->
+                            <path id="angle-arc-A" fill="none" stroke="rgba(236, 72, 153, 0.7)" stroke-width="1.5" />
+                            <path id="angle-arc-B" fill="none" stroke="rgba(236, 72, 153, 0.7)" stroke-width="1.5" />
+                            <path id="angle-arc-C" fill="none" stroke="rgba(236, 72, 153, 0.7)" stroke-width="1.5" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Results & Step-by-Step Card -->
+                <div class="card glass results-card">
+                    <h2 class="card-title">Solution Details</h2>
+                    
+                    <!-- Quick Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-box main-stat">
+                            <span class="stat-label">Calculated Area</span>
+                            <span class="stat-value" id="res-area">40.00</span>
+                            <span class="stat-sub">square units</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Perimeter</span>
+                            <span class="stat-value" id="res-perimeter">27.00</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Semiperimeter (s)</span>
+                            <span class="stat-value" id="res-semiperimeter">13.50</span>
+                        </div>
+                    </div>
+
+                    <!-- Angles, Sides & Radii Info -->
+                    <div class="properties-box">
+                        <h3 class="box-subtitle">Angles</h3>
+                        <div class="properties-grid">
+                            <div class="prop-item">
+                                <span class="prop-name">Angle A:</span>
+                                <span class="prop-val" id="res-angleA">-</span>
+                            </div>
+                            <div class="prop-item">
+                                <span class="prop-name">Angle B:</span>
+                                <span class="prop-val" id="res-angleB">-</span>
+                            </div>
+                            <div class="prop-item">
+                                <span class="prop-name">Angle C:</span>
+                                <span class="prop-val" id="res-angleC">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="properties-box">
+                        <h3 class="box-subtitle">Side Lengths</h3>
+                        <div class="properties-grid">
+                            <div class="prop-item">
+                                <span class="prop-name">Side a:</span>
+                                <span class="prop-val" id="res-sideA">-</span>
+                            </div>
+                            <div class="prop-item">
+                                <span class="prop-name">Side b:</span>
+                                <span class="prop-val" id="res-sideB">-</span>
+                            </div>
+                            <div class="prop-item">
+                                <span class="prop-name">Side c:</span>
+                                <span class="prop-val" id="res-sideC">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="properties-box">
+                        <h3 class="box-subtitle">Special Radii</h3>
+                        <div class="properties-grid">
+                            <div class="prop-item">
+                                <span class="prop-name">Inradius (r):</span>
+                                <span class="prop-val" id="res-inradius">-</span>
+                            </div>
+                            <div class="prop-item">
+                                <span class="prop-name">Circumradius (R):</span>
+                                <span class="prop-val" id="res-circumradius">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Explanation -->
+                    <div class="explanation-box">
+                        <h3 class="box-subtitle">Mathematical Breakdown</h3>
+                        
+                        <!-- KaTeX formatted formula -->
+                        <div class="formula-container" id="math-formula">
+                            <!-- KaTeX will render here -->
+                        </div>
+
+                        <!-- Step-by-step substitution -->
+                        <div class="steps-container" id="math-steps">
+                            <!-- Steps will be dynamically injected here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Footer Actions inside card -->
+                    <div class="results-actions">
+                        <button id="btn-copy" class="btn btn-secondary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Copy Results</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Trigonometria Triangle Area Calculator &copy; 2026. Made with standard HTML5, CSS3, and JavaScript.</p>
+        </footer>
+    </div>
+
+    <!-- KaTeX library -->
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
